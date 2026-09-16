@@ -314,13 +314,28 @@ for p in pages:
             fail(rel, f"check 10: entita' HTML {ent} dentro il JSON-LD, va scritta in UTF-8")
 
     # ---- DIFETTO 3 ----
-    # 11. gli URL dentro il JSON-LD restano nel proprio albero
+    # 11. gli URL dei nodi DI PAGINA restano nel proprio albero.
+    #
+    #     Non vale per l'entita' condivisa. #business e #showroom sono una sola
+    #     azienda dichiarata con un solo @id (check 12), quindi hanno un solo
+    #     payload e un solo url canonico, che per un'azienda italiana e' quello
+    #     italiano. Chiedere a quel nodo un url /en/ vorrebbe dire due payload
+    #     per lo stesso @id, cioe' esattamente il difetto 4. I due controlli si
+    #     contraddicevano finche' questo non ha smesso di guardare i nodi
+    #     dell'entita'.
+    ENTITA_CONDIVISA = ("#business", "#showroom")
     if tree == "en":
-        for chunk in chunks:
-            for u in set(re.findall(r'"(?:url|@id)": "(' + re.escape(HOST) + r'/[^"]*)"', chunk)):
-                path = u[len(HOST):]
-                if path != "/" and not path.startswith("/en/") and "#" not in path:
-                    fail(rel, f"check 11: nodo inglese che punta a un URL italiano: {path}")
+        for b in blocks:
+            for n in walk_nodes(b):
+                if str(n.get("@id", "")).endswith(ENTITA_CONDIVISA):
+                    continue
+                for k in ("url", "item"):
+                    v = n.get(k)
+                    if not isinstance(v, str) or not v.startswith(HOST):
+                        continue
+                    path = v[len(HOST):]
+                    if path != "/" and not path.startswith("/en/"):
+                        fail(rel, f"check 11: nodo inglese {n.get('@type')} che punta a un URL italiano: {path}")
 
     # ---- DIFETTO 4 ---- (raccolta; il confronto e' in fondo)
     for n in nodes:

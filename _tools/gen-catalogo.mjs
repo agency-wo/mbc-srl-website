@@ -18,7 +18,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { MISURE, PAGINE, FILTRI, CAPITOLI, PDF, NOTA_TABELLA } from "./dati-catalogo.mjs";
+import { MISURE, PAGINE, FILTRI, CAPITOLI, PDF, NOTA_TABELLA, testo } from "./dati-catalogo.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
@@ -103,12 +103,12 @@ const prodotti = MISURE.map((m, i) => ({
   item: {
     "@type": "Product",
     name: `Bolla ${m.sigla}`,
-    description: `${m.titolo_it.replace(/&rsquo;/g, "'")} Superficie ${m.superficie} m2, capienza indicativa ${m.capienza} persone.`,
+    description: testo(`${m.titolo_it} Superficie ${m.superficie} m2, capienza indicativa ${m.capienza} persone.`),
     brand: { "@type": "Brand", name: "MBC" },
     additionalProperty: [
       { "@type": "PropertyValue", name: "Diametro", value: m.n_diametro, unitCode: "MTR" },
       { "@type": "PropertyValue", name: "Altezza", value: m.n_altezza, unitCode: "MTR" },
-      { "@type": "PropertyValue", name: "Capienza indicativa", value: m.capienza.replace(/&rsquo;/g, "'") },
+      { "@type": "PropertyValue", name: "Capienza indicativa", value: testo(m.capienza) },
     ],
     ...(m.n_superficie ? { additionalType: "https://schema.org/Accommodation" } : {}),
   },
@@ -164,10 +164,6 @@ const footer = `  <footer class="site-footer">
             <span class="logo-word" aria-hidden="true"><span class="logo-word__name"></span><span class="logo-word__desc"></span></span>
           </a>
           <p>Bolle per glamping, percorsi benessere e forniture per il wellness. Trent'anni di esperienza, progetti chiavi in mano su misura.</p>
-          <div class="socials">
-            <a href="#" aria-label="Instagram" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a>
-            <a href="#" aria-label="Facebook" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H8v3h3v6h3v-6h2.5l.5-3h-3V9c0-.6.4-1 1-1z"/></svg></a>
-          </div>
         </div>
         <div class="footer-col">
           <h3>Naviga</h3>
@@ -215,7 +211,7 @@ const html = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>document.documentElement.classList.add('js');</script>
   <title>Catalogo 2026: bolle per glamping e ristorazione | MBC</title>
-  <meta name="description" content="Il catalogo MBC 2026 in PDF: quattro misure di bolla con diametro, superficie e capienza, glamping chiavi in mano, wellness e ristorazione. Sfoglialo o scaricalo.">
+  <meta name="description" content="Il catalogo MBC 2026 in PDF: quattro misure di bolla con diametro, superficie e capienza, glamping chiavi in mano e ristorazione. Sfoglialo o scaricalo.">
   <link rel="canonical" href="https://manfrediconcept.it/catalogo/">
   <link rel="alternate" hreflang="it" href="https://manfrediconcept.it/catalogo/">
   <link rel="alternate" hreflang="en" href="https://manfrediconcept.it/en/catalogue/">

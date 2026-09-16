@@ -8,7 +8,7 @@ const man = JSON.parse(readFileSync(join(ROOT, "assets", "img", "manifest.json")
 /* Numeri e testi del catalogo: stessi identici della pagina italiana, cosi le
    due lingue non possono divergere. Le altezze delle pagine rese si leggono
    dal manifest scritto da rendi-catalogo.py, mai dedotte. */
-import { MISURE, PAGINE, FILTRI, CAPITOLI, PDF, NOTA_TABELLA } from "./dati-catalogo.mjs";
+import { MISURE, PAGINE, FILTRI, CAPITOLI, PDF, NOTA_TABELLA, testo } from "./dati-catalogo.mjs";
 const REND = JSON.parse(readFileSync(join(ROOT, "assets", "img", "catalogo", "manifest.json"), "utf8"));
 const altPag = (n) => REND.pagine.find((x) => x.n === n).dims;
 
@@ -75,10 +75,6 @@ const footer = `  <footer class="site-footer">
         <div class="footer-about">
           <a class="logo" href="/en/" aria-label="MBC SRL, Manfredi Business Concept, home">${LOGO}<span class="logo-word" aria-hidden="true"><span class="logo-word__name"></span><span class="logo-word__desc"></span></span></a>
           <p>Glamping bubbles, wellness paths and supplies for the wellness sector. Thirty years of experience, turnkey projects tailored to you.</p>
-          <div class="socials">
-            <a href="#" aria-label="Instagram" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a>
-            <a href="#" aria-label="Facebook" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H8v3h3v6h3v-6h2.5l.5-3h-3V9c0-.6.4-1 1-1z"/></svg></a>
-          </div>
         </div>
         <div class="footer-col"><h3>Navigate</h3><ul>
           <li><a href="/en/">Home</a></li><li><a href="/en/about/">About</a></li><li><a href="/en/solutions/">Solutions</a></li><li><a href="/en/projects/">Projects</a></li><li><a href="/en/catalogue/">Catalogue</a></li><li><a href="/en/contact/">Contact</a></li>
@@ -142,7 +138,7 @@ const BUSINESS_LD = `  <script type="application/ld+json">
         "legalName": "Manfredi Business Concept SRL",
         "vatID": "IT13274090011",
         "taxID": "13274090011",
-        "description": "Supply and installation of glamping bubbles and domes, outdoor dining domes for bars and restaurants, outdoor saunas, salt rooms, hot tubs and fitness equipment. Turnkey glamping projects including electrical, plumbing and climate control.",
+        "description": "Fornitura e realizzazione di bolle e cupole per glamping, dehors per bar e ristoranti, saune da esterno, grotte di sale, vasche idromassaggio e attrezzature fitness. Progetti glamping chiavi in mano, impianti elettrico, idraulico e di climatizzazione compresi.",
         "url": "https://manfrediconcept.it/",
         "telephone": "+393338641752",
         "email": "info@manfrediconcept.it",
@@ -158,18 +154,18 @@ const BUSINESS_LD = `  <script type="application/ld+json">
           "addressCountry": "IT"
         },
         "areaServed": [
-          {"@type": "Country", "name": "Italy"},
+          {"@type": "Country", "name": "Italia"},
           {"@type": "AdministrativeArea", "name": "Piemonte"},
           {"@type": "City", "name": "Torino"}
         ],
-        "knowsAbout": ["glamping bubbles", "glamping domes", "dining domes for bars and restaurants", "outdoor saunas", "barrel sauna", "salt rooms", "outdoor hot tubs", "professional gym equipment", "wellness centre supplies", "turnkey glamping"]
+        "knowsAbout": ["bolle per glamping", "cupole per glamping", "cupole per bar e ristoranti", "dehors", "glamping chiavi in mano", "saune da esterno", "sauna a botte", "grotte di sale", "vasche idromassaggio da esterno", "attrezzature professionali da palestra", "forniture per centri benessere", "impianto elettrico", "climatizzazione", "impianto idraulico"]
       },
       {
         "@type": "LocalBusiness",
         "@id": "https://manfrediconcept.it/#showroom",
         "name": "MBC · Showroom",
         "branchOf": {"@id": "https://manfrediconcept.it/#business"},
-        "description": "MBC showroom: bubbles, domes and wellness installations on display.",
+        "description": "Showroom MBC: bolle, cupole e soluzioni benessere in esposizione.",
         "telephone": "+393338641752",
         "url": "https://manfrediconcept.it/contatti/",
         "address": {
@@ -194,7 +190,7 @@ function pic(slug, widths, sizes, cls, w, h, alt, extra = "") {
 const write = (rel, html) => { mkdirSync(join(ROOT, dirname(rel)), { recursive: true }); writeFileSync(join(ROOT, rel), html); };
 
 /* ---------------- HOME (/en/) ---------------- */
-write("en/index.html", `${head({ title: "MBC | Glamping bubbles & turnkey wellness paths", desc: "MBC designs and supplies glamping bubbles, outdoor saunas, salt rooms and hot tubs. From a single dome to a complete turnkey wellness project. 30 years of experience.", path: "/en/", itAlt: "/" })}
+write("en/index.html", `${head({ title: "MBC | Glamping bubbles & turnkey wellness paths", desc: "MBC designs and supplies glamping bubbles, outdoor saunas, salt rooms and hot tubs. From a single dome to a turnkey wellness project. 30 years on.", path: "/en/", itAlt: "/" })}
 ${BUSINESS_LD}
 </head>
 <body class="has-hero">
@@ -389,7 +385,7 @@ const gItems = ordered.map(m => {
           <picture><source type="image/webp" srcset="${webpS}" sizes="${THUMB_SIZES}"><img src="/assets/img/${m.slug}-${w2}.jpg" srcset="${jpgS}" sizes="${THUMB_SIZES}" width="${w2}" height="${th}" loading="lazy" decoding="async" alt="${m.alt_en.replace(/"/g,'&quot;')}"></picture>
           <figcaption>${m.alt_en}</figcaption></figure>`; }).join("\n");
 const gFilters = fOrder.map((f, idx) => `        <button class="filter${idx===0?' is-active':''}" data-filter="${f}" aria-pressed="${idx===0}">${fLabel[f]}</button>`).join("\n");
-write("en/projects/index.html", `${head({ title: "Projects & installations | Glamping bubbles, saunas & hot tubs | MBC", desc: "MBC projects: glamping bubbles, hot tubs, outdoor saunas and salt rooms. Browse the gallery of our wellness installations.", path: "/en/projects/", itAlt: "/progetti/" })}
+write("en/projects/index.html", `${head({ title: "Projects: glamping bubbles, saunas, hot tubs | MBC", desc: "MBC projects: glamping bubbles, hot tubs, outdoor saunas and salt rooms. Browse the gallery of our wellness installations.", path: "/en/projects/", itAlt: "/progetti/" })}
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://manfrediconcept.it/en/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://manfrediconcept.it/en/projects/"}]}</script>
 </head>
 <body class="has-hero">
@@ -687,8 +683,12 @@ ${waFab("solutions")}
 </body></html>`);
 
 /* ---------------- PRIVACY & COOKIE (EN) ---------------- */
-function legal(pathSeg, title, itAlt, bodyHtml) {
-  return `${head({ title: title + " | MBC", desc: title + " of the MBC website.", path: "/en/" + pathSeg + "/", itAlt })}
+/* Il suffisso e' "| MBC SRL" e non "| MBC" perche' "Cookie Policy | MBC" sta in
+   19 caratteri e Google, sotto i 20, riempie il titolo da solo prendendolo dalla
+   pagina. La desc e' un argomento e non piu' `title + " of the MBC website."`:
+   quella formula dava 33 e 34 caratteri, cioe' una riga di SERP vuota. */
+function legal(pathSeg, title, itAlt, bodyHtml, desc) {
+  return `${head({ title: title + " | MBC SRL", desc, path: "/en/" + pathSeg + "/", itAlt })}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -710,14 +710,16 @@ write("en/privacy/index.html", legal("privacy", "Privacy Policy", "/privacy/",
    <h2>4. Retention</h2><p>Data is kept for as long as it takes to handle your request and to meet any legal obligation, and is then deleted.</p>
    <h2>5. Recipients</h2><p>If you choose to contact us via <strong>WhatsApp</strong>, the conversation takes place on the infrastructure of WhatsApp Ireland Ltd. (Meta group), which processes the data as an autonomous controller under its own privacy policy. You can always use email or the phone instead.</p>
    <h2>6. Your rights</h2><p>You may exercise the rights under Arts. 15-22 GDPR (access, rectification, erasure, restriction, objection, portability) by writing to <a href="mailto:info@manfrediconcept.it">info@manfrediconcept.it</a>. You also have the right to lodge a complaint with a supervisory authority, in Italy the Garante per la protezione dei dati personali.</p>
-   <h2>7. Cookies</h2><p>See our <a href="/en/cookie/">Cookie Policy</a>.</p>`));
+   <h2>7. Cookies</h2><p>See our <a href="/en/cookie/">Cookie Policy</a>.</p>`,
+  "Privacy Policy of the MBC website: what data we handle when you get in touch, why, and how long we keep it."));
 write("en/cookie/index.html", legal("cookie", "Cookie Policy", "/cookie/",
   `<p class="foot-note">Last updated: 23 July 2026.</p>
    <h2>1. About cookies</h2><p>Cookies are small text files that sites store on your device to make pages work or to collect usage information.</p>
    <h2>2. Cookies used by this site</h2><p>This site is static and, in its current configuration, <strong>installs no profiling or third-party cookies</strong>. Fonts are self-hosted and no scripts, fonts or content are loaded from external services.</p>
    <p>The WhatsApp button shown on the pages is a plain link: no request is made to WhatsApp until you deliberately open it.</p>
    <h2>3. Future services</h2><p>If tools such as maps, video or analytics are added, this policy will be updated and a consent banner shown as required by law.</p>
-   <h2>4. Contact</h2><p>Questions? Write to <a href="mailto:info@manfrediconcept.it">info@manfrediconcept.it</a>. See also our <a href="/en/privacy/">Privacy Policy</a>.</p>`));
+   <h2>4. Contact</h2><p>Questions? Write to <a href="mailto:info@manfrediconcept.it">info@manfrediconcept.it</a>. See also our <a href="/en/privacy/">Privacy Policy</a>.</p>`,
+  "Cookie Policy of the MBC website. The site is static and installs no profiling or third-party cookies."));
 
 /* ---------------- CATALOGUE (/en/catalogue/) ----------------
    Stessa pagina dell'italiana, stessi numeri: vengono entrambe da
@@ -790,13 +792,16 @@ const prodottiEN = MISURE.map((m, i) => ({
   item: {
     "@type": "Product",
     name: `Bubble ${m.sigla}`,
-    description: `${m.titolo_en} Floor area ${m.superficie} m2, indicative capacity ${m.capienza_en || m.capienza} people.`,
+    description: testo(`${m.titolo_en} Floor area ${m.superficie} m2, indicative capacity ${m.capienza_en || m.capienza} people.`),
     brand: { "@type": "Brand", name: "MBC" },
     additionalProperty: [
       { "@type": "PropertyValue", name: "Diameter", value: m.n_diametro, unitCode: "MTR" },
       { "@type": "PropertyValue", name: "Height", value: m.n_altezza, unitCode: "MTR" },
-      { "@type": "PropertyValue", name: "Indicative capacity", value: m.capienza_en || m.capienza },
+      { "@type": "PropertyValue", name: "Indicative capacity", value: testo(m.capienza_en || m.capienza) },
     ],
+    // Uguale al ramo italiano (gen-catalogo.mjs). Mancava, e i Product delle due
+    // lingue avevano forme diverse: stesso prodotto, due schemi.
+    ...(m.n_superficie ? { additionalType: "https://schema.org/Accommodation" } : {}),
   },
 }));
 
@@ -814,7 +819,7 @@ ${JSON.stringify({
 
 write("en/catalogue/index.html", `${head({
   title: "2026 Catalogue: glamping bubbles and hospitality | MBC",
-  desc: "The MBC 2026 catalogue as a PDF: four bubble sizes with diameter, floor area and capacity, turnkey glamping, wellness and hospitality. Browse it or download it.",
+  desc: "The MBC 2026 catalogue as a PDF: four bubble sizes with diameter, floor area and capacity, turnkey glamping and hospitality. Browse or download it.",
   path: "/en/catalogue/", itAlt: "/catalogo/",
 })}
   <link rel="preload" as="image" type="image/webp" fetchpriority="high"
@@ -937,4 +942,49 @@ ${waFab("catalogue")}
   <script src="/assets/js/gallery.js" defer></script>
 </body></html>`);
 
-console.log("wrote EN pages: /en/, /en/about/, /en/projects/ (" + ordered.length + " items), /en/catalogue/ (" + PAGINE.length + " pages), /en/contact/, /en/privacy/, /en/cookie/");
+/* La 404 inglese. Non esisteva: chi sbagliava un URL sotto /en/ finiva sulla
+   404 italiana, perche' Cloudflare Pages serve quella di radice. Non passa da
+   head(), che emette sempre canonical e hreflang: una pagina di errore non deve
+   avere ne' l'una ne' gli altri, e deve portare noindex. */
+write("en/404.html", `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>document.documentElement.classList.add('js');</script>
+  <title>Page not found | MBC</title>
+  <meta name="description" content="The page you are looking for does not exist any more, or the address is wrong.">
+  <link rel="icon" href="/assets/img/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#2D4A3A">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+${header("", { itHref: "/" })}
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Error 404</span>
+          <h1>This page is no longer here.</h1>
+          <p>It may be a half-written address, or a page we have taken down. From here you can get back to where you need to be.</p>
+        </div>
+        <h2 class="h4">Where to pick up again</h2>
+        <div class="btn-row mt-3">
+          <a class="btn btn--primary" href="/en/">Back to the home page
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="/en/solutions/">See the solutions</a>
+          <a class="btn btn--ghost" href="/en/contact/">Contact us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+${footer}
+  <script src="/assets/js/main.js" defer></script>
+</body></html>`);
+
+console.log("wrote EN pages: /en/, /en/about/, /en/projects/ (" + ordered.length + " items), /en/catalogue/ (" + PAGINE.length + " pages), /en/contact/, /en/privacy/, /en/cookie/, /en/404.html");

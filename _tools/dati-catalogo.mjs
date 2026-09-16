@@ -145,6 +145,33 @@ export const PDF = {
   peso: "9,3 MB",
 };
 
+/* LE ENTITA' HTML NON ESISTONO DENTRO IL JSON-LD.
+   I testi qui sopra portano &rsquo;, &ugrave;, &agrave; e &mdash; perche' finiscono
+   dentro l'HTML visibile, dove sono corrette. Ma le stesse stringhe finiscono anche
+   dentro <script type="application/ld+json">, e li' NON vengono decodificate da
+   nessuno: Google legge la stringa letterale "Pi&ugrave; spazio per il comfort".
+   E' successo davvero, su catalogo/index.html, nella description di un Product.
+
+   La causa era un .replace(/&rsquo;/g, "'") messo su una sola entita': funzionava
+   finche' un testo non ne conteneva un'altra. Da qui in poi si passa da questa
+   funzione, che le toglie tutte, invece di rincorrerle una per una. */
+const ENTITA = {
+  "&rsquo;": "’", "&lsquo;": "‘", "&ldquo;": "“", "&rdquo;": "”",
+  "&agrave;": "à", "&egrave;": "è", "&eacute;": "é", "&igrave;": "ì",
+  "&ograve;": "ò", "&ugrave;": "ù", "&mdash;": "—", "&ndash;": "–",
+  "&nbsp;": " ", "&amp;": "&", "&quot;": '"', "&lt;": "<", "&gt;": ">",
+};
+
+export function testo(s) {
+  return String(s)
+    .replace(/<[^>]+>/g, "")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&[a-zA-Z]+;/g, (e) => {
+      if (!(e in ENTITA)) throw new Error(`entita' HTML non gestita in testo(): ${e}`);
+      return ENTITA[e];
+    });
+}
+
 /* La nota che accompagna la tabella a pagina 9 del catalogo, riportata parola
    per parola. Va sotto la tabella anche qui: senza, i numeri sembrano garanzie. */
 export const NOTA_TABELLA = {
