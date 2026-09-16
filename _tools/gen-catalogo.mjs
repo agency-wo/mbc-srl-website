@@ -110,6 +110,15 @@ const prodotti = MISURE.map((m, i) => ({
       { "@type": "PropertyValue", name: "Altezza", value: m.n_altezza, unitCode: "MTR" },
       { "@type": "PropertyValue", name: "Capienza indicativa", value: testo(m.capienza) },
     ],
+    offers: {
+      "@type": "Offer",
+      availability: "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+      priceSpecification: { "@type": "PriceSpecification", priceCurrency: "EUR", valueAddedTaxIncluded: false },
+      areaServed: { "@type": "Country", name: "Italia" },
+      seller: { "@id": "https://manfrediconcept.it/#business" },
+      url: "https://manfrediconcept.it/contatti/",
+    },
     ...(m.n_superficie ? { additionalType: "https://schema.org/Accommodation" } : {}),
   },
 }));
@@ -252,7 +261,7 @@ ${header}
       </div>
       <div class="container hero__inner">
         <span class="eyebrow" style="color:#dfa781">Catalogo 2026</span>
-        <h1 class="hero__title">Progetti che trasformano lo spazio in esperienza</h1>
+        <h1 class="hero__title">Il catalogo 2026: quattro misure di bolla e sei linee wellness</h1>
         <p class="hero__sub">Glamping chiavi in mano, ristorazione e hospitality, sei linee wellness. Ventisei pagine: sfogliale qui sotto o portale con te.</p>
         <div class="hero__btns btn-row">
           <a class="btn btn--primary" href="${PDF.href}" download="${PDF.nome}">Scarica il PDF ${GIU}</a>

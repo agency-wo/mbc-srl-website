@@ -166,6 +166,7 @@ const BUSINESS_LD = `  <script type="application/ld+json">
         "name": "MBC · Showroom",
         "branchOf": {"@id": "https://manfrediconcept.it/#business"},
         "description": "Showroom MBC: bolle, cupole e soluzioni benessere in esposizione.",
+        "priceRange": "€€€",
         "telephone": "+393338641752",
         "url": "https://manfrediconcept.it/contatti/",
         "address": {
@@ -801,6 +802,15 @@ const prodottiEN = MISURE.map((m, i) => ({
     ],
     // Uguale al ramo italiano (gen-catalogo.mjs). Mancava, e i Product delle due
     // lingue avevano forme diverse: stesso prodotto, due schemi.
+    offers: {
+      "@type": "Offer",
+      availability: "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+      priceSpecification: { "@type": "PriceSpecification", priceCurrency: "EUR", valueAddedTaxIncluded: false },
+      areaServed: { "@type": "Country", name: "Italy" },
+      seller: { "@id": "https://manfrediconcept.it/#business" },
+      url: "https://manfrediconcept.it/en/contact/",
+    },
     ...(m.n_superficie ? { additionalType: "https://schema.org/Accommodation" } : {}),
   },
 }));
@@ -836,7 +846,7 @@ ${header("catalogue")}
       <div class="hero__media">${pic("bolla-glamping-ora-blu", [800, 1200], "100vw", "", 1200, 1600, "Glamping bubble at blue hour with an alpine peak behind", 'fetchpriority="high" style="object-position:50% 42%"')}</div>
       <div class="container hero__inner">
         <span class="eyebrow" style="color:#dfa781">2026 Catalogue</span>
-        <h1 class="hero__title">Projects that turn a space into an experience</h1>
+        <h1 class="hero__title">The 2026 catalogue: four bubble sizes and six wellness lines</h1>
         <p class="hero__sub">Turnkey glamping, dining and hospitality, six wellness lines. Twenty-six pages: browse them below, or take them with you.</p>
         <div class="hero__btns btn-row">
           <a class="btn btn--primary" href="${PDF.href}" download="${PDF.nome}">Download the PDF</a>
