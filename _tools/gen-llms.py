@@ -5,7 +5,7 @@
 
 DA ESEGUIRE PER ULTIMO, come gen-sitemap.py.
 
-DUE REGOLE, prese da Essi/.build/gen-llms.py:
+DUE REGOLE:
 
   SOLO PAGINE VIVE. L'elenco esce da quello che sta su disco e ha una canonical,
   non da una lista scritta qui. Una pagina tolta sparisce da sola.

@@ -156,7 +156,7 @@ const M = [
   // `gallery: false`: il file serve su chi-siamo, ma non e' portfolio. La `cat`
   // non arriva mai ai filtri, perche' il filtro per gallery scatta prima.
   // Da inserto decorativo a ritratto del fondatore (2026-09-04). E' la stessa
-  // fotografia di prima, presa dalla sorgente piu' grande che ha mandato Essi:
+  // fotografia di prima, presa dalla sorgente piu' grande ricevuta:
   // 1086x1448 contro 768x1024. Promossa a immagine principale di uno split, e
   // per questo la scala arriva a 1000 - a 46vw su desktop e 100vw sotto gli
   // 860px il 640 non basta piu'. Il 1600 lo scarta comunque il filtro w <= srcW.
