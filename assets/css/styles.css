@@ -446,7 +446,11 @@ p { max-width: 68ch; }
 }
 /* Il logo si allinea al testo della riga invece di sedersi sulla baseline, dove
    lascerebbe il gap dei contenuti inline. */
-.footer-bottom .credito { display: inline-flex; align-items: center; gap: .45rem; }
+.footer-bottom .credito { display: inline-flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
+/* Dal 2026-11-01 il credito e' la frase dell'agenzia piu' il logo, nello stesso
+   link: si sottolinea il nome scritto, non il logo. */
+.footer-bottom .credito a { display: inline-flex; align-items: center; gap: .5rem; }
+.footer-bottom .credito-testo { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 /* aspect-ratio esplicito: le tre rendition del credito non condividono lo
    stesso rapporto al pixel (100x23 e 200x46 fanno 4,3478; 300x68 fa 4,4118,
    perche' ogni altezza viene arrotondata per conto suo), quindi a densita'
