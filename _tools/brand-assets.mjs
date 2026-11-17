@@ -1,5 +1,6 @@
 // Session 4 - rasterize favicons and compose the OG share image.
 import sharp from "sharp";
+import { writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -17,6 +18,32 @@ for (const [name, size] of favSizes) {
   await sharp(join(BRAND, "favicon.svg")).resize(size, size).png().toFile(join(ROOT, name === "favicon-32.png" || name.startsWith("favicon") || name.startsWith("apple") || name.startsWith("icon") ? name : name));
   console.log("favicon:", name, size);
 }
+
+// --- favicon.ico at the root ---
+// Browsers and crawlers ask for /favicon.ico whatever the <link rel="icon"> says,
+// and without the file the site answered 404. sharp writes no ICO, so the 16, 32
+// and 48 px frames are rendered from the same SVG as PNG and packed here: a 6-byte
+// header, one 16-byte entry per frame, then the PNG data each entry points at.
+const frames = [];
+for (const size of [16, 32, 48]) {
+  frames.push({ size, data: await sharp(join(BRAND, "favicon.svg")).resize(size, size).png().toBuffer() });
+}
+const head = Buffer.alloc(6 + 16 * frames.length);
+head.writeUInt16LE(1, 2);                // type 1 = icon
+head.writeUInt16LE(frames.length, 4);
+let offset = head.length;
+frames.forEach(({ size, data }, i) => {
+  const e = 6 + 16 * i;
+  head.writeUInt8(size, e);              // width, under 256 so no 0 escape
+  head.writeUInt8(size, e + 1);          // height
+  head.writeUInt16LE(1, e + 4);          // colour planes
+  head.writeUInt16LE(32, e + 6);         // bits per pixel
+  head.writeUInt32LE(data.length, e + 8);
+  head.writeUInt32LE(offset, e + 12);
+  offset += data.length;
+});
+writeFileSync(join(ROOT, "favicon.ico"), Buffer.concat([head, ...frames.map((f) => f.data)]));
+console.log("favicon: favicon.ico 16, 32, 48");
 
 // --- OG share image 1200x630 ---
 const W = 1200, H = 630;
