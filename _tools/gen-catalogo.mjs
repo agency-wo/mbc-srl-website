@@ -188,9 +188,9 @@ const footer = `  <footer class="site-footer">
         <div class="footer-col">
           <h3>Soluzioni</h3>
           <ul>
-            <li><a href="/soluzioni/#bolle">Bolle per glamping</a></li>
+            <li><a href="/bolle-glamping/">Bolle per glamping</a></li>
             <li><a href="/soluzioni/#chiavi-in-mano">Chiavi in mano</a></li>
-            <li><a href="/soluzioni/#bar-ristoranti">Bar e ristoranti</a></li>
+            <li><a href="/igloo-ristoranti/">Igloo per ristoranti</a></li>
             <li><a href="/soluzioni/#sauna">Saune &amp; grotte di sale</a></li>
             <li><a href="/soluzioni/#idromassaggio">Idromassaggio &amp; fitness</a></li>
           </ul>
@@ -219,8 +219,8 @@ const html = `<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>document.documentElement.classList.add('js');</script>
-  <title>Catalogo 2026: bolle per glamping e ristorazione | MBC</title>
-  <meta name="description" content="Il catalogo MBC 2026 in PDF: quattro misure di bolla con diametro, superficie e capienza, glamping chiavi in mano e ristorazione. Sfoglialo o scaricalo.">
+  <title>Cupola trasparente in quattro misure: catalogo 2026 | MBC</title>
+  <meta name="description" content="Il catalogo MBC 2026 in PDF: la cupola trasparente in quattro misure, con diametro, superficie e capienza, e sei linee wellness. Sfoglialo o scaricalo.">
   <link rel="canonical" href="https://manfrediconcept.it/catalogo/">
   <link rel="alternate" hreflang="it" href="https://manfrediconcept.it/catalogo/">
   <link rel="alternate" hreflang="en" href="https://manfrediconcept.it/en/catalogue/">
@@ -261,7 +261,7 @@ ${header}
       </div>
       <div class="container hero__inner">
         <span class="eyebrow" style="color:#dfa781">Catalogo 2026</span>
-        <h1 class="hero__title">Il catalogo 2026: quattro misure di bolla e sei linee wellness</h1>
+        <h1 class="hero__title">Il catalogo 2026: la cupola trasparente in quattro misure e sei linee wellness</h1>
         <p class="hero__sub">Glamping chiavi in mano, ristorazione e hospitality, sei linee wellness. Ventisei pagine: sfogliale qui sotto o portale con te.</p>
         <div class="hero__btns btn-row">
           <a class="btn btn--primary" href="${PDF.href}" download="${PDF.nome}">Scarica il PDF ${GIU}</a>
@@ -280,6 +280,7 @@ ${header}
         <div class="misure">
 ${misure}
         </div>
+        <p class="mt-2">Per una camera glamping guarda le <a href="/bolle-glamping/">bolle per glamping</a>; per il dehors di un locale, gli <a href="/igloo-ristoranti/">igloo per ristoranti</a>.</p>
       </div>
     </section>
 

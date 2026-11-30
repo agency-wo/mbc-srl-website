@@ -107,9 +107,9 @@ const footer = `  <footer class="site-footer">
         <div class="footer-col">
           <h3>Soluzioni</h3>
           <ul>
-            <li><a href="/soluzioni/#bolle">Bolle per glamping</a></li>
+            <li><a href="/bolle-glamping/">Bolle per glamping</a></li>
             <li><a href="/soluzioni/#chiavi-in-mano">Chiavi in mano</a></li>
-            <li><a href="/soluzioni/#bar-ristoranti">Bar e ristoranti</a></li>
+            <li><a href="/igloo-ristoranti/">Igloo per ristoranti</a></li>
             <li><a href="/soluzioni/#sauna">Saune &amp; grotte di sale</a></li>
             <li><a href="/soluzioni/#idromassaggio">Idromassaggio &amp; fitness</a></li>
           </ul>

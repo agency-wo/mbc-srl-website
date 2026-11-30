@@ -33,6 +33,8 @@ const WA_MSG = {
   legal: "Hello, I'm writing from your website. I'd like information about your wellness solutions.",
   solutions: "Hello, I'm writing from your website. I'd like information and a quote for a turnkey glamping project.",
   catalogue: "Hello, I'm writing from your website. I have looked through your 2026 catalogue and would like to know more.",
+  bubbles: "Hello, I'm writing from your website. I'd like information and a quote for glamping bubbles.",
+  igloos: "Hello, I'm writing from your website. I'd like information and a quote for dining igloos for my venue's terrace.",
 };
 // `src` = data-wa-source key; pass null to omit the button entirely (contact page)
 function waFab(src) {
@@ -80,7 +82,7 @@ const footer = `  <footer class="site-footer">
           <li><a href="/en/">Home</a></li><li><a href="/en/about/">About</a></li><li><a href="/en/solutions/">Solutions</a></li><li><a href="/en/projects/">Projects</a></li><li><a href="/en/catalogue/">Catalogue</a></li><li><a href="/en/contact/">Contact</a></li>
         </ul></div>
         <div class="footer-col"><h3>Solutions</h3><ul>
-          <li><a href="/en/solutions/#bolle">Glamping bubbles</a></li><li><a href="/en/solutions/#chiavi-in-mano">Turnkey glamping</a></li><li><a href="/en/solutions/#bar-ristoranti">Bars &amp; restaurants</a></li><li><a href="/en/solutions/#sauna">Saunas &amp; salt rooms</a></li><li><a href="/en/solutions/#idromassaggio">Hot tubs &amp; fitness</a></li>
+          <li><a href="/en/glamping-bubbles/">Glamping bubbles</a></li><li><a href="/en/solutions/#chiavi-in-mano">Turnkey glamping</a></li><li><a href="/en/dining-igloos/">Dining igloos</a></li><li><a href="/en/solutions/#sauna">Saunas &amp; salt rooms</a></li><li><a href="/en/solutions/#idromassaggio">Hot tubs &amp; fitness</a></li>
         </ul></div>
         <div class="footer-col footer-contact"><h3>Contact</h3><ul>
           <li><a href="tel:+393338641752">+39 333 864 1752</a></li><li><a href="https://wa.me/393338641752" target="_blank" rel="noopener noreferrer">WhatsApp</a></li><li><a href="mailto:info@manfrediconcept.it">info@manfrediconcept.it</a></li><li><strong>Showroom</strong><br>Via Cascine Dighera 2, 10090 Vialfrè (TO)</li>
@@ -191,7 +193,7 @@ function pic(slug, widths, sizes, cls, w, h, alt, extra = "") {
 const write = (rel, html) => { mkdirSync(join(ROOT, dirname(rel)), { recursive: true }); writeFileSync(join(ROOT, rel), html); };
 
 /* ---------------- HOME (/en/) ---------------- */
-write("en/index.html", `${head({ title: "MBC | Glamping bubbles & turnkey wellness paths", desc: "MBC designs and supplies glamping bubbles, outdoor saunas, salt rooms and hot tubs. From a single dome to a turnkey wellness project. 30 years on.", path: "/en/", itAlt: "/" })}
+write("en/index.html", `${head({ title: "MBC | Bubbles, glamping and turnkey outdoor wellness", desc: "MBC designs and supplies glamping bubbles, outdoor saunas, salt rooms and hot tubs. From a single dome to a turnkey wellness project. 30 years on.", path: "/en/", itAlt: "/" })}
 ${BUSINESS_LD}
 </head>
 <body class="has-hero">
@@ -210,7 +212,7 @@ ${header("home")}
         <h1 class="hero__title">Glamping bubbles &amp; turnkey wellness paths</h1>
         <p class="hero__sub">We design and supply transparent glamping domes, outdoor saunas, salt rooms and hot tubs. From a single bubble to a complete, tailor-made project.</p>
         <div class="hero__btns btn-row">
-          <a class="btn btn--primary" href="/en/solutions/#bolle">Explore the bubbles ${arrow}</a>
+          <a class="btn btn--primary" href="/en/glamping-bubbles/">Explore the bubbles ${arrow}</a>
           <a class="btn btn--light" href="/en/contact/">Get a quote</a>
         </div>
       </div>
@@ -225,7 +227,7 @@ ${header("home")}
       <div class="section-head center reveal"><span class="eyebrow">Our solutions</span><h2>From wellness to nature, in one experience</h2>
         <p class="lead" style="margin-inline:auto">Glamping bubbles, saunas, salt rooms, hot tubs and fitness: we supply the equipment or build the entire wellness path, turnkey.</p></div>
       <div class="cards">
-        ${card("bolla-glamping-esterni-crepuscolo", "Glamping bubbles", "Transparent domes for living in nature with the comfort of a real room. From a single dome to a village.", "Glamping bubble at dusk among the mountains", "/en/solutions/#bolle", "Discover", "Discover the glamping bubbles")}
+        ${card("bolla-glamping-esterni-crepuscolo", "Glamping bubbles", "Transparent domes for living in nature with the comfort of a real room. From a single dome to a village.", "Glamping bubble at dusk among the mountains", "/en/glamping-bubbles/", "Discover", "Discover the glamping bubbles")}
         ${card("vasca-idromassaggio-sauna-giorno", "Turnkey glamping", "Complete wellness paths, with the electrics, climate control and plumbing included.", "Hot tub and barrel sauna on a deck with mountain view", "/en/solutions/#chiavi-in-mano", "What it covers", "What the turnkey option covers")}
         ${card("sauna-botte-ingresso", "Outdoor saunas", "Wooden barrel saunas, built in our own workshop, for regenerating heat even at high altitude.", "Entrance of the wooden barrel sauna", "/en/solutions/#sauna", "Discover", "Discover the outdoor saunas")}
         ${card("grotta-sale-lampada", "Outdoor salt rooms", "Salt-clad rooms to breathe wellness, also as a barrel version installed on a deck.", "Salt lamp in a wooden wellness room", "/en/solutions/#sale", "Discover", "Discover the salt rooms")}
@@ -509,16 +511,16 @@ ${ticks.map(t => `              <li>${t}</li>`).join("\n")}
     </section>`;
 }
 
-write("en/solutions/index.html", `${head({ title: "Glamping bubbles &amp; domes for bars and restaurants | MBC", desc: "Glamping bubbles and domes, dining domes for bars and restaurants, outdoor saunas, salt rooms and hot tubs. Turnkey projects, services included.", path: "/en/solutions/", itAlt: "/soluzioni/" })}
+write("en/solutions/index.html", `${head({ title: "Solutions: bubbles, saunas, salt rooms and hot tubs | MBC", desc: "Every MBC solution: glamping bubbles, dining igloos, outdoor saunas, salt rooms, hot tubs and gym equipment. Turnkey projects, services included.", path: "/en/solutions/", itAlt: "/soluzioni/" })}
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
     {"@type":"BreadcrumbList","itemListElement":[
       {"@type":"ListItem","position":1,"name":"Home","item":"https://manfrediconcept.it/en/"},
       {"@type":"ListItem","position":2,"name":"Solutions","item":"https://manfrediconcept.it/en/solutions/"}]},
     {"@type":"ItemList","itemListElement":[
-      {"@type":"ListItem","position":1,"item":{"@type":"Service","name":"Glamping bubbles","url":"https://manfrediconcept.it/en/solutions/#bolle","areaServed":"IT","provider":{"@id":"https://manfrediconcept.it/#business"}}},
+      {"@type":"ListItem","position":1,"item":{"@type":"Service","name":"Turnkey glamping bubbles","url":"https://manfrediconcept.it/en/glamping-bubbles/","areaServed":"IT","provider":{"@id":"https://manfrediconcept.it/#business"}}},
       {"@type":"ListItem","position":2,"item":{"@type":"Service","name":"Turnkey glamping","url":"https://manfrediconcept.it/en/solutions/#chiavi-in-mano","areaServed":"IT","provider":{"@id":"https://manfrediconcept.it/#business"}}},
-      {"@type":"ListItem","position":3,"item":{"@type":"Service","name":"Dining domes for bars and restaurants","url":"https://manfrediconcept.it/en/solutions/#bar-ristoranti","areaServed":"IT","provider":{"@id":"https://manfrediconcept.it/#business"}}},
+      {"@type":"ListItem","position":3,"item":{"@type":"Service","name":"Transparent dining igloos and domes for restaurants and bars","url":"https://manfrediconcept.it/en/dining-igloos/","areaServed":"IT","provider":{"@id":"https://manfrediconcept.it/#business"}}},
       {"@type":"ListItem","position":4,"item":{"@type":"Service","name":"Outdoor sauna","url":"https://manfrediconcept.it/en/solutions/#sauna","areaServed":"IT","provider":{"@id":"https://manfrediconcept.it/#business"}}},
       {"@type":"ListItem","position":5,"item":{"@type":"Service","name":"Salt room","url":"https://manfrediconcept.it/en/solutions/#sale","areaServed":"IT","provider":{"@id":"https://manfrediconcept.it/#business"}}},
       {"@type":"ListItem","position":6,"item":{"@type":"Service","name":"Outdoor hot tub","url":"https://manfrediconcept.it/en/solutions/#idromassaggio","areaServed":"IT","provider":{"@id":"https://manfrediconcept.it/#business"}}},
@@ -571,16 +573,10 @@ ${header("solutions")}
           </div>
           <div class="split__body reveal" data-delay="1">
             <span class="eyebrow">01 &middot; Bubbles</span>
-            <h2>Glamping bubbles: transparent domes that work as real rooms</h2>
+            <h2>Glamping bubbles</h2>
             <p>Panoramic domes that open onto the landscape and give you the comfort of a proper room. We install them on a deck in woodland, meadow or at altitude, working out orientation, view and privacy with you.</p>
-            <ul class="ticks">
-              <li>Fully furnished: bed, furniture, lighting and curtains</li>
-              <li>With or without an internal washbasin area</li>
-              <li>From a single dome to a full village, linked by decks and paths</li>
-              <li>For agriturismi, campsites, hotels and private estates</li>
-            </ul>
             <div class="btn-row mt-2">
-              <a class="btn btn--primary" href="/en/contact/">Book a site visit</a>
+              <a class="btn btn--primary" href="/en/glamping-bubbles/">Glamping bubbles: sizes and services</a>
               <a class="btn btn--ghost" href="/en/projects/">See the projects</a>
             </div>
           </div>
@@ -620,10 +616,10 @@ ${header("solutions")}
       </div>
     </section>
 
-${solSection("bar-ristoranti", " section--tint", "02 &middot; Bars &amp; restaurants", "Domes and bubbles for bars and restaurants: a terrace that works all year",
+${solSection("bar-ristoranti", " section--tint", "02 &middot; Bars &amp; restaurants", "Dining igloos for bars and restaurants",
   "The same dome that becomes a glamping room covers the terrace of a bar or a restaurant: an enclosed, heated, lit space that stretches the outdoor season. You keep serving outside in winter, with the view intact and the same service as the dining room.",
-  ["Bubbles and domes for terraces, verandas and outdoor tables in any season", "Private rooms and reserved tables: each dome is a space of its own, for dinners and events", "Heating, climate control and lighting designed in, not bolted on afterwards", "Fit-outs for restaurants, bars, hotels, agriturismi and venues with a garden"],
-  "#chiavi-in-mano", "Services included: how we work turnkey", "bolla-interni-tavolo-cena", "Table set with wine inside the bubble", false,
+  ["Bubbles and domes for terraces, verandas and outdoor tables in any season", "Private rooms and reserved tables: each dome is a space of its own, for dinners and events"],
+  "/en/dining-igloos/", "Dining igloos: sizes and heating", "bolla-interni-tavolo-cena", "Table set with wine inside the bubble", false,
   ["bolla-interni-aperitivo", "Aperitif served in the bubble with light curtains"], [1000, 1333])}
 
 ${solSection("sauna", "", "03 &middot; Saunas", "Outdoor saunas: the wooden barrel sauna",
@@ -680,6 +676,246 @@ ${solSection("fitness", "", "06 &middot; Fitness", "Professional gym equipment, 
   </main>
 ${footer}
 ${waFab("solutions")}
+  <script src="/assets/js/main.js" defer></script>
+</body></html>`);
+
+/* ---------------- BUYER PAGES: /en/glamping-bubbles/ and /en/dining-igloos/ ----------------
+   Mirrors of /bolle-glamping/ and /igloo-ristoranti/ (gen-landing.mjs). Sizes and
+   capacities come from dati-catalogo.mjs, as on the catalogue, so no figure can
+   differ between pages. The catalogue states no material, wind or snow rating,
+   permit or price, so neither page does; every capacity stays "indicative". */
+const MZ = Object.fromEntries(MISURE.map((m) => [m.sigla, m]));
+const enNum = (n) => String(n);
+function sizeTable(caption, label) {
+  const rows = MISURE.map((m) => `              <tr>
+                <th scope="row">${m.sigla}</th>
+                <td>${enNum(m.n_diametro)} m</td>
+                <td>${enNum(m.n_superficie)} m&sup2;</td>
+                <td>${m.capienza_en || m.capienza}</td>
+                <td>${m.uso_en}</td>
+              </tr>`).join("\n");
+  return `        <div class="tab-scroll reveal" role="group" aria-label="${label}" tabindex="0">
+          <table class="cat-tab">
+            <caption>${caption}</caption>
+            <thead>
+              <tr>
+                <th scope="col">Size</th>
+                <th scope="col">Diameter</th>
+                <th scope="col">Floor area</th>
+                <th scope="col">Indicative capacity</th>
+                <th scope="col">Indicative use</th>
+              </tr>
+            </thead>
+            <tbody>
+${rows}
+            </tbody>
+          </table>
+        </div>`;
+}
+const faq = (list) => list.map(([q, a]) => `          <h3>${q}</h3>
+          <p>${a}</p>`).join("\n");
+function buyerLd(path, name, service, description) {
+  return `  <script type="application/ld+json">
+  ${JSON.stringify({ "@context": "https://schema.org", "@graph": [
+    { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://manfrediconcept.it/en/" },
+      { "@type": "ListItem", position: 2, name: "Solutions", item: "https://manfrediconcept.it/en/solutions/" },
+      { "@type": "ListItem", position: 3, name, item: `https://manfrediconcept.it${path}` }] },
+    { "@type": "Service", name: service, description, url: `https://manfrediconcept.it${path}`, areaServed: "IT", provider: { "@id": "https://manfrediconcept.it/#business" } },
+  ] })}
+  </script>`;
+}
+
+write("en/glamping-bubbles/index.html", `${head({ title: "Glamping bubbles: transparent rooms, turnkey | MBC", desc: "Transparent glamping bubbles in four sizes, furnished and with the services included. For agriturismi, campsites and hotels: site visit and quote.", path: "/en/glamping-bubbles/", itAlt: "/bolle-glamping/" })}
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/assets/img/bolla-glamping-esterni-crepuscolo-1600.webp" imagesrcset="/assets/img/bolla-glamping-esterni-crepuscolo-1000.webp 1000w, /assets/img/bolla-glamping-esterni-crepuscolo-1600.webp 1600w" imagesizes="100vw">
+${buyerLd("/en/glamping-bubbles/", "Glamping bubbles", "Turnkey glamping bubbles", "Supply and installation of transparent glamping bubbles in four sizes, with fit-out, electrics, plumbing and climate control, for agriturismi, campsites and hotels.")}
+</head>
+<body class="has-hero">
+  <a class="skip-link" href="#main">Skip to content</a>
+${header("bubbles", { itHref: "/bolle-glamping/", enHref: "/en/glamping-bubbles/" })}
+  <main id="main">
+    <section class="hero hero--short">
+      <div class="hero__media">${pic("bolla-glamping-esterni-crepuscolo", [1000, 1600], "100vw", "", 1600, 2400, "Glamping bubble at dusk with blue mountains", 'fetchpriority="high" style="object-position:50% 55%"')}</div>
+      <div class="container hero__inner">
+        <span class="eyebrow" style="color:#dfa781">Glamping bubbles</span>
+        <h1 class="hero__title">Glamping bubbles for agriturismi, campsites and hotels</h1>
+        <p class="hero__sub">A transparent bubble is one more room for your property. You choose from four sizes; on a turnkey project we furnish it and bring power, water and climate control inside.</p>
+        <div class="hero__btns btn-row">
+          <a class="btn btn--primary" href="/en/contact/">Book a site visit ${arrow}</a>
+          <a class="btn btn--light" href="#sizes">The four sizes</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="split split--feature">
+          <div class="split__media media-stack reveal">
+            ${pic("bolla-glamping-tramonto-letto", [640, 1000], "(max-width:860px) 100vw, 46vw", "", 1000, 1333, "Bubble on a wooden deck with bed at sunset", 'loading="lazy"')}
+            <div class="media-stack__inset">${pic("bolla-interni-letto-notte", [360, 640], "(max-width:860px) 58vw, 20vw", "", 640, 960, "Bubble interior with an illuminated double bed at night", 'loading="lazy"')}</div>
+          </div>
+          <div class="split__body reveal" data-delay="1">
+            <h2>Why a bubble, for a hospitality business</h2>
+            <p>Guests who book a night in a bubble want something an ordinary room can't give them: the bed under the sky, woods or mountains all round, and the privacy of a proper room. For an agriturismo, a campsite or a hotel it's one more unit to sell, on land you already own.</p>
+            <ul class="ticks">
+              <li>A room for two, a compact suite or a relax area, depending on the size</li>
+              <li>Bed, furniture, curtains and lights are part of the fit-out</li>
+              <li>An internal washbasin area, only if you need one</li>
+              <li>Start with a single bubble and add more, linked by decking</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="sizes">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Four bubble sizes</h2>
+          <p class="lead">The figures are the ones in the 2026 catalogue. Capacity is indicative: the final layout is sized on your project.</p>
+        </div>
+${sizeTable("Sizes and capacities of the bubbles, from the 2026 catalogue.", "Table of the four bubble sizes, scrolls horizontally")}
+        <p class="mt-2 reveal"><a class="link-arrow" href="/en/catalogue/">Heights, footprints and full specifications in the catalogue ${arrow}</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="split split--rev">
+          <div class="split__media split__media--tall reveal">${pic("bolla-glamping-ora-blu", [800, 1200], "(max-width:860px) 100vw, 50vw", "", 1200, 1600, "Glamping dome at blue hour with an alpine peak behind", 'loading="lazy"')}</div>
+          <div class="split__body reveal" data-delay="1">
+            <h2>Power, water and climate right up to the bed</h2>
+            <p>Without power or water a bubble is still a tent. On a turnkey project we handle it: the electrical supply and lights, heating and cooling and, if you want a washbasin, hot water and drainage. What you receive is a room ready to let.</p>
+            <p>We set it on a deck, in a meadow, a wood or at altitude. Before we quote we come and see the place: where the sun comes from, what you see from the bed, how close the other rooms are.</p>
+            <div class="mt-2"><a class="link-arrow" href="/en/solutions/#chiavi-in-mano">What turnkey includes ${arrow}</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container">
+        <div class="prose faq reveal">
+          <h2>Questions about glamping bubbles</h2>
+${faq([
+  ["Which size should I choose for a room?", `For a couple, the S (&Oslash; ${enNum(MZ.S.n_diametro)} m) is enough. The M (&Oslash; ${enNum(MZ.M.n_diametro)} m) leaves room for a compact suite or a lounge corner. The L takes a premium suite with a relax area, while the XL is designed as a room for dining and events.`],
+  ["Can the bubble be let in winter too?", "Yes, if it's climate-controlled. Heating and cooling are chosen for the volume of the dome, so the room stays comfortable in the cold months as well as in midsummer."],
+  ["Does the bathroom have to be inside the bubble?", "No. You can have an internal washbasin area, with hot water and drainage, or let guests use the facilities your property already has."],
+  ["Can I buy just the bubble?", "Yes. You can buy the supply on its own, or hand us the whole project, with fit-out and services."],
+  ["Where can I see one?", "In our showroom in Vialfrè, in the province of Turin, where bubbles and domes are on display. To arrange a visit, write to us or call."],
+])}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <h2>Got the land and the idea? Start with a site visit</h2>
+          <p class="lead" style="margin-inline:auto">Send us a few photos of the place and the measurements you have: we'll tell you which bubble fits and what it takes to make it a room.</p>
+          <div class="btn-row mt-2" style="justify-content:center">
+            <a class="btn btn--primary" href="/en/contact/">Get a quote</a>
+            <a class="btn btn--ghost" href="/en/projects/">See the projects</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+${footer}
+${waFab("bubbles")}
+  <script src="/assets/js/main.js" defer></script>
+</body></html>`);
+
+write("en/dining-igloos/index.html", `${head({ title: "Dining igloos for restaurants, bars and terraces | MBC", desc: "Transparent dining igloos and domes for restaurant and bar terraces: outdoor tables in winter too, heated and lit. Four sizes.", path: "/en/dining-igloos/", itAlt: "/igloo-ristoranti/" })}
+${buyerLd("/en/dining-igloos/", "Dining igloos", "Transparent dining igloos and domes for restaurants and bars", "Supply and installation of transparent domes, also called igloos, for restaurant, bar and hotel terraces, with heating, climate control and lighting designed in.")}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+${header("igloos", { itHref: "/igloo-ristoranti/", enHref: "/en/dining-igloos/" })}
+  <main id="main">
+    <section class="page-header">
+      <div class="container">
+        <span class="eyebrow">Dining igloos</span>
+        <h1>Transparent dining igloos for restaurants and bars</h1>
+        <p class="lead">Many people call them igloos: transparent domes that turn a terrace into small private rooms, warm and lit, that you can use when it's cold outside.</p>
+        <div class="btn-row mt-2">
+          <a class="btn btn--primary" href="/en/contact/">Get a quote ${arrow}</a>
+          <a class="btn btn--light" href="#sizes">Sizes for your terrace</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="split split--feature">
+          <div class="split__media media-stack reveal">
+            ${pic("bolla-interni-tavolo-cena", [640, 1000], "(max-width:860px) 100vw, 46vw", "", 1000, 1333, "Table set with wine inside the bubble", 'loading="lazy"')}
+            <div class="media-stack__inset">${pic("bolla-interni-aperitivo", [360, 640], "(max-width:860px) 58vw, 20vw", "", 640, 853, "Aperitif served in the bubble with light curtains", 'loading="lazy"')}</div>
+          </div>
+          <div class="split__body reveal" data-delay="1">
+            <h2>Outdoor tables in winter too</h2>
+            <p>When the cold comes, the outside tables empty and the dining room fills first. With an igloo your guests eat outdoors and warm, with the garden or the square around them, and you gain covers without enlarging the venue.</p>
+            <ul class="ticks">
+              <li>Each igloo is a small room: one table, a family, a business dinner</li>
+              <li>Heat and light decided before installation, not added later</li>
+              <li>Set on a deck, in the garden, a courtyard or beside the veranda</li>
+              <li>For restaurants, bars, hotels and agriturismi with outdoor space</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="sizes">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>From a table for two to a room for thirty</h2>
+          <p class="lead">The same four sizes as the 2026 catalogue, read by someone who lays tables. Capacities are indicative and confirmed on your space.</p>
+        </div>
+${sizeTable("Sizes and capacities of the dining igloos, from the 2026 catalogue.", "Table of the four igloo sizes, scrolls horizontally")}
+        <p class="mt-2 reveal"><a class="link-arrow" href="/en/catalogue/">Every size in detail in the catalogue ${arrow}</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Climate and lighting, planned first</h2>
+          <p>An igloo that is cold in winter or dark in the evening stays empty. That's why heating, climate control and lights go into the project with the dome: we know where the power runs before the deck goes down, and your guests find the room ready.</p>
+          <div class="mt-2"><a class="link-arrow" href="/en/solutions/#chiavi-in-mano">How we work turnkey ${arrow}</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container">
+        <div class="prose faq reveal">
+          <h2>Questions about dining igloos</h2>
+${faq([
+  ["Igloo, bubble or dome: is it the same thing?", "For a restaurant, yes: they're different names for the same transparent structure. We call it a bubble, and the catalogue has it in four sizes."],
+  ["Is it heated when it's cold?", "Yes. Heating or climate control is chosen for the volume of the dome and built into the project from the start, together with the lights."],
+  ["How many igloos does my terrace need?", "It depends on the space and how many covers you want to add. Send us the terrace measurements and a few photos: we'll suggest how many bubbles, and which size."],
+  ["Does it work for a business dinner or an event?", `Yes. The XL, &Oslash; ${enNum(MZ.XL.n_diametro)} m with an indicative capacity of ${MZ.XL.capienza_en} people, is designed as a room for dining, meetings and events.`],
+])}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <h2>Send us your terrace measurements</h2>
+          <p class="lead" style="margin-inline:auto">With the space and a few photos we'll suggest how many igloos, which size and how to heat them.</p>
+          <div class="btn-row mt-2" style="justify-content:center">
+            <a class="btn btn--primary" href="/en/contact/">Get a quote</a>
+            <a class="btn btn--ghost" href="/en/catalogue/">Browse the catalogue</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+${footer}
+${waFab("igloos")}
   <script src="/assets/js/main.js" defer></script>
 </body></html>`);
 
@@ -828,8 +1064,8 @@ ${JSON.stringify({
   </script>`;
 
 write("en/catalogue/index.html", `${head({
-  title: "2026 Catalogue: glamping bubbles and hospitality | MBC",
-  desc: "The MBC 2026 catalogue as a PDF: four bubble sizes with diameter, floor area and capacity, turnkey glamping and hospitality. Browse or download it.",
+  title: "Transparent dome in four sizes: 2026 catalogue | MBC",
+  desc: "The MBC 2026 catalogue as a PDF: the transparent dome in four sizes, with diameter, floor area and capacity, and six wellness lines. Browse or download.",
   path: "/en/catalogue/", itAlt: "/catalogo/",
 })}
   <link rel="preload" as="image" type="image/webp" fetchpriority="high"
@@ -846,7 +1082,7 @@ ${header("catalogue")}
       <div class="hero__media">${pic("bolla-glamping-ora-blu", [800, 1200], "100vw", "", 1200, 1600, "Glamping bubble at blue hour with an alpine peak behind", 'fetchpriority="high" style="object-position:50% 42%"')}</div>
       <div class="container hero__inner">
         <span class="eyebrow" style="color:#dfa781">2026 Catalogue</span>
-        <h1 class="hero__title">The 2026 catalogue: four bubble sizes and six wellness lines</h1>
+        <h1 class="hero__title">The 2026 catalogue: a transparent dome in four sizes and six wellness lines</h1>
         <p class="hero__sub">Turnkey glamping, dining and hospitality, six wellness lines. Twenty-six pages: browse them below, or take them with you.</p>
         <div class="hero__btns btn-row">
           <a class="btn btn--primary" href="${PDF.href}" download="${PDF.nome}">Download the PDF</a>
@@ -865,6 +1101,7 @@ ${header("catalogue")}
         <div class="misure">
 ${misureEN}
         </div>
+        <p class="mt-2">For a glamping room, see the <a href="/en/glamping-bubbles/">glamping bubbles</a>; for a venue's terrace, the <a href="/en/dining-igloos/">dining igloos</a>.</p>
       </div>
     </section>
 
