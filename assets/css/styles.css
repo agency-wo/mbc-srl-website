@@ -314,6 +314,19 @@ p { max-width: 68ch; }
 .hero--short .hero__inner { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
 
 /* ---------- Stat band ---------- */
+/* Prossimi glamping in apertura: the four upcoming openings, highlighted on the home (2026-12-04) */
+.openings { background: var(--cream); }
+.openings__head { max-width: 42rem; margin-bottom: clamp(1.6rem, 3vw, 2.4rem); }
+.openings__head h2 { margin-bottom: .6rem; }
+.openings__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.opening { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--terracotta); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 1.35rem 1.25rem 1.3rem; }
+.opening svg { display: block; width: 24px; height: 24px; color: var(--terracotta-text); }
+.opening b { display: block; margin-top: .7rem; font-family: var(--serif); font-weight: 600; font-size: clamp(1.45rem, 2.2vw, 1.9rem); line-height: 1.1; color: var(--green); }
+.opening span { display: block; margin-top: .35rem; font-size: .98rem; color: var(--muted); }
+.openings__cta { margin-top: clamp(1.6rem, 3vw, 2.2rem); display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; }
+.openings__cta p { margin: 0; font-size: 1.08rem; color: var(--ink); }
+@media (max-width: 860px) { .openings__list { grid-template-columns: 1fr 1fr; gap: .8rem; } }
+
 .stat-band { background: var(--green); color: #e9efe9; }
 .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; text-align: center; }
 .stat b { display: block; font-family: var(--serif); font-weight: 600; color: #fff; font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1; }

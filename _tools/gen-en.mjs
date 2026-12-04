@@ -223,6 +223,20 @@ ${header("home")}
       <div class="stat reveal" data-delay="2"><b>6</b><span>Wellness product lines</span></div>
       <div class="stat reveal" data-delay="3"><b>100%</b><span>Tailor-made projects</span></div>
     </div></div></section>
+    <section class="section openings" aria-labelledby="openings-title"><div class="container">
+      <div class="openings__head reveal">
+        <h2 id="openings-title">Upcoming glamping openings</h2>
+        <p class="lead">Four new glamping sites are about to open, from Piedmont to Basilicata.</p>
+      </div>
+      <ul class="openings__list">
+${[["Gildone", "Molise"], ["Pignola", "Basilicata"], ["Colonnella", "Abruzzo"], ["Vialfrè", "Piedmont"]].map(([town, region], i) =>
+  `        <li class="opening reveal"${i ? ` data-delay="${i}"` : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><b>${town}</b><span>${region}</span></li>`).join("\n")}
+      </ul>
+      <div class="openings__cta reveal">
+        <p>Thinking of opening a glamping site too?</p>
+        <a class="btn btn--primary" href="/en/contact/">Request a quote</a>
+      </div>
+    </div></section>
     <section class="section"><div class="container">
       <div class="section-head center reveal"><span class="eyebrow">Our solutions</span><h2>From wellness to nature, in one experience</h2>
         <p class="lead" style="margin-inline:auto">Glamping bubbles, saunas, salt rooms, hot tubs and fitness: we supply the equipment or build the entire wellness path, turnkey.</p></div>
